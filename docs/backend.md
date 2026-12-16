@@ -236,9 +236,12 @@ Exemplo de corpo do `POST`/`PUT`:
     "bairro": "Centro", "cidade": "Campinas", "uf": "SP", "cep": "13010-100"
   },
   "valorAluguel": 1500.00,
-  "observacoes": "Aceita pet"
+  "observacoes": "Aceita pet",
+  "localizacao": { "latitude": -22.9056, "longitude": -47.0608 }
 }
 ```
+
+`localizacao` é opcional (pode ser `null`): é a posição do imóvel no mapa, em graus decimais. O frontend a obtém pelo endereço (OpenStreetMap) ou pelo pino que o usuário arrasta. Latitude e longitude vêm juntas; enviar o imóvel sem `localizacao` apaga a marcação.
 
 Tipos: `CASA`, `APARTAMENTO`, `KITNET`, `SALA_COMERCIAL`, `LOJA`, `GALPAO`, `TERRENO`, `OUTRO`.
 
@@ -398,6 +401,7 @@ O esquema é versionado com o **Flyway**, em `backend/src/main/resources/db/migr
 | `V2__criar_usuarios.sql` | `usuarios` |
 | `V3__criar_imoveis_e_inquilinos.sql` | `imoveis`, `inquilinos` |
 | `V4__criar_documentos_e_conexoes_drive.sql` | `documentos`, `conexoes_drive` |
+| `V5__adicionar_localizacao_aos_imoveis.sql` | `latitude` e `longitude` em `imoveis` (opcionais, sempre juntas) |
 
 ```mermaid
 erDiagram
@@ -409,7 +413,7 @@ erDiagram
     inquilinos ||--o{ documentos : "contrato de"
 ```
 
-> **Nunca edite uma migração que já rodou.** Para mudar o esquema, crie uma nova (`V5__...sql`). O Flyway recusa subir se uma migração antiga mudar.
+> **Nunca edite uma migração que já rodou.** Para mudar o esquema, crie uma nova (`V6__...sql`). O Flyway recusa subir se uma migração antiga mudar.
 
 O banco também garante as regras críticas: `ON DELETE RESTRICT` impede apagar um imóvel que ainda tem inquilinos, `UNIQUE (proprietario_id, cpf)` impede CPF repetido e há `CHECK` nos status.
 

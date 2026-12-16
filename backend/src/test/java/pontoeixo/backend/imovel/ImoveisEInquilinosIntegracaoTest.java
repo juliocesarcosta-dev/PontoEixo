@@ -109,13 +109,30 @@ class ImoveisEInquilinosIntegracaoTest extends TesteDeIntegracao {
     }
 
     @Test
+    void guardaEApagaALocalizacaoNoMapa() throws Exception {
+        String comLocalizacao = imovelJson("Casa com mapa").replace("\"valorAluguel\": 1500.00",
+                "\"valorAluguel\": 1500.00, \"localizacao\": {\"latitude\": -22.9056, \"longitude\": -47.0608}");
+        long id = id(mockMvc.perform(json(post("/api/imoveis"), sessao, comLocalizacao))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.localizacao.latitude").value(-22.9056))
+                .andExpect(jsonPath("$.localizacao.longitude").value(-47.0608))
+                .andReturn());
+
+        mockMvc.perform(json(put("/api/imoveis/" + id), sessao, imovelJson("Casa com mapa")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.localizacao").isEmpty());
+    }
+
+    @Test
     void validaOsCampos() throws Exception {
         mockMvc.perform(json(post("/api/imoveis"), sessao, """
                         {"apelido": "", "tipo": "CASA",
                          "endereco": {"logradouro": "Rua", "numero": "1", "bairro": "B", "cidade": "C",
                                       "uf": "SPP", "cep": "123"},
-                         "valorAluguel": -10}"""))
+                         "valorAluguel": -10, "localizacao": {"latitude": 120, "longitude": null}}"""))
                 .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erros['localizacao.latitude']").exists())
+                .andExpect(jsonPath("$.erros['localizacao.longitude']").exists())
                 .andExpect(jsonPath("$.erros.apelido").exists())
                 .andExpect(jsonPath("$.erros['endereco.uf']").exists())
                 .andExpect(jsonPath("$.erros['endereco.cep']").exists())

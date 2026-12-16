@@ -16,6 +16,8 @@ A API sobe em <http://localhost:8080>, com documentação interativa em <http://
 
 📘 **Documentação completa do backend:** [docs/backend.md](docs/backend.md) (como rodar, arquitetura, regras de negócio, endpoints, Google Drive e testes).
 
+Para a interface, rode `cd frontend && npm install && npm run dev` e abra <http://localhost:3000>. Detalhes em [frontend/README.md](frontend/README.md).
+
 ## Arquitetura
 
 ```mermaid

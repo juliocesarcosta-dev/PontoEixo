@@ -54,6 +54,11 @@ public class Imovel {
     @Column(length = 1000)
     private String observacoes;
 
+    /** Latitude e longitude ficam juntas: as duas preenchidas ou as duas nulas. */
+    private Double latitude;
+
+    private Double longitude;
+
     @CreationTimestamp
     @Column(name = "criado_em", nullable = false, updatable = false)
     private Instant criadoEm;
@@ -79,6 +84,12 @@ public class Imovel {
         this.endereco = endereco;
         this.valorAluguel = valorAluguel;
         this.observacoes = observacoes;
+    }
+
+    /** Marca a posição no mapa; nulo apaga a localização. */
+    void localizarEm(Localizacao localizacao) {
+        this.latitude = localizacao == null ? null : localizacao.latitude();
+        this.longitude = localizacao == null ? null : localizacao.longitude();
     }
 
     /** Um inquilino entrou: VAGO vira ALUGADO. Um imóvel ALUGADO pode receber mais inquilinos. */
@@ -141,6 +152,10 @@ public class Imovel {
 
     public String getObservacoes() {
         return observacoes;
+    }
+
+    public Localizacao getLocalizacao() {
+        return latitude == null ? null : new Localizacao(latitude, longitude);
     }
 
     public Instant getCriadoEm() {
