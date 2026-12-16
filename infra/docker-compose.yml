@@ -1,0 +1,48 @@
+# Ambiente do PontoEixo.
+#
+# Só o banco (para rodar o backend pela IDE ou pelo ./mvnw):
+#   docker compose -f infra/docker-compose.yml up -d postgres
+#
+# Banco + backend:
+#   docker compose -f infra/docker-compose.yml up -d --build
+name: pontoeixo
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${DB_NOME:-pontoeixo}
+      POSTGRES_USER: ${DB_USUARIO:-pontoeixo}
+      POSTGRES_PASSWORD: ${DB_SENHA:-pontoeixo}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ../backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TZ: America/Sao_Paulo
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NOME:-pontoeixo}
+      DB_USUARIO: ${DB_USUARIO:-pontoeixo}
+      DB_SENHA: ${DB_SENHA:-pontoeixo}
+      COOKIE_SEGURO: ${COOKIE_SEGURO:-false}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-http://localhost:8080/api/drive/callback}
+      CRIPTO_CHAVE: ${CRIPTO_CHAVE:-}
+      CRIPTO_SALT: ${CRIPTO_SALT:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  dados-postgres:

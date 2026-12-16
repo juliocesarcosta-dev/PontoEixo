@@ -1,5 +1,21 @@
 # PontoEixo
 
+Sistema para o proprietário gerenciar seus imóveis e inquilinos: onde cada inquilino mora, se cada imóvel está alugado, vago ou em manutenção, e os contratos, relatórios e backups guardados no Google Drive dele.
+
+## Começando
+
+```bash
+docker compose -f infra/docker-compose.yml up -d postgres
+```
+
+```bash
+cd backend && ./mvnw spring-boot:run
+```
+
+A API sobe em <http://localhost:8080>, com documentação interativa em <http://localhost:8080/swagger-ui.html>.
+
+📘 **Documentação completa do backend:** [docs/backend.md](docs/backend.md) (como rodar, arquitetura, regras de negócio, endpoints, Google Drive e testes).
+
 ## Arquitetura
 
 ```mermaid
@@ -60,8 +76,8 @@ flowchart LR
 
 ```
 PontoEixo/
-├── backend/    # API Spring Boot
+├── backend/    # API Spring Boot (módulos: usuario, imovel, inquilino, documento, drive)
 ├── frontend/   # Aplicação Next.js
-├── infra/      # Docker, docker-compose e configuração de implantação
-└── docs/       # Documentação
+├── infra/      # docker-compose.yml e .env.example
+└── docs/       # Documentação (backend.md)
 ```
