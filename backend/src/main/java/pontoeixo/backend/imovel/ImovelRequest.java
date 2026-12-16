@@ -18,5 +18,7 @@ public record ImovelRequest(
         @NotNull TipoImovel tipo,
         @NotNull @Valid EnderecoDto endereco,
         @PositiveOrZero @Digits(integer = 10, fraction = 2) BigDecimal valorAluguel,
-        @Size(max = 1000) String observacoes) {
+        @Size(max = 1000) String observacoes,
+        /** Opcional. O frontend obtém pelo endereço ou pelo pino no mapa. */
+        @Valid Localizacao localizacao) {
 }

@@ -52,7 +52,7 @@ class RelatorioImoveisCsvTest {
     private static ImovelResponse imovel(Long id, String apelido, StatusImovel status, BigDecimal aluguel) {
         return new ImovelResponse(id, apelido, TipoImovel.APARTAMENTO,
                 new EnderecoDto("Rua A", "10", null, "Centro", "Campinas", "SP", "13010-100"),
-                aluguel, status, null, null, null);
+                aluguel, status, null, null, null, null);
     }
 
     private static InquilinoResponse inquilino(String nome, Long imovelId) {

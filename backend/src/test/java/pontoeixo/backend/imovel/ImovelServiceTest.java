@@ -46,7 +46,7 @@ class ImovelServiceTest {
     void criaNormalizandoOEndereco() {
         ImovelRequest dados = new ImovelRequest("  Apto centro ", TipoImovel.APARTAMENTO,
                 new EnderecoDto("Rua B", "5", " ", "Centro", "Campinas", "sp", "13010-100"),
-                new BigDecimal("1200.00"), null);
+                new BigDecimal("1200.00"), null, new Localizacao(-22.9056, -47.0608));
 
         ImovelResponse criado = servico.criar(DONO, dados);
 
@@ -55,6 +55,7 @@ class ImovelServiceTest {
         assertThat(criado.endereco().uf()).isEqualTo("SP");
         assertThat(criado.endereco().cep()).isEqualTo("13010-100");
         assertThat(criado.endereco().complemento()).isNull();
+        assertThat(criado.localizacao()).isEqualTo(new Localizacao(-22.9056, -47.0608));
     }
 
     @Test

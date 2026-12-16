@@ -64,4 +64,16 @@ class ImovelTest {
         imovel.desocupar();
         assertThat(imovel.getStatus()).isEqualTo(StatusImovel.EM_MANUTENCAO);
     }
+
+    @Test
+    void localizacaoPodeSerMarcadaEApagada() {
+        Imovel imovel = novoImovel();
+        assertThat(imovel.getLocalizacao()).isNull();
+
+        imovel.localizarEm(new Localizacao(-23.96, -46.33));
+        assertThat(imovel.getLocalizacao()).isEqualTo(new Localizacao(-23.96, -46.33));
+
+        imovel.localizarEm(null);
+        assertThat(imovel.getLocalizacao()).isNull();
+    }
 }

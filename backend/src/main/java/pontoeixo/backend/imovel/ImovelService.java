@@ -56,6 +56,7 @@ public class ImovelService {
     public ImovelResponse criar(Long proprietarioId, ImovelRequest dados) {
         Imovel imovel = new Imovel(proprietarioId, dados.apelido().trim(), dados.tipo(),
                 dados.endereco().paraEntidade(), dados.valorAluguel(), dados.observacoes());
+        imovel.localizarEm(dados.localizacao());
         return ImovelResponse.de(imoveis.saveAndFlush(imovel));
     }
 
@@ -64,6 +65,7 @@ public class ImovelService {
         Imovel imovel = carregar(proprietarioId, id);
         imovel.atualizarDados(dados.apelido().trim(), dados.tipo(), dados.endereco().paraEntidade(),
                 dados.valorAluguel(), dados.observacoes());
+        imovel.localizarEm(dados.localizacao());
         return ImovelResponse.de(imoveis.saveAndFlush(imovel));
     }
 

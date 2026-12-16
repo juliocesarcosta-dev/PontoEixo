@@ -11,12 +11,13 @@ public record ImovelResponse(
         BigDecimal valorAluguel,
         StatusImovel status,
         String observacoes,
+        Localizacao localizacao,
         Instant criadoEm,
         Instant atualizadoEm) {
 
     static ImovelResponse de(Imovel imovel) {
         return new ImovelResponse(imovel.getId(), imovel.getApelido(), imovel.getTipo(),
                 EnderecoDto.de(imovel.getEndereco()), imovel.getValorAluguel(), imovel.getStatus(),
-                imovel.getObservacoes(), imovel.getCriadoEm(), imovel.getAtualizadoEm());
+                imovel.getObservacoes(), imovel.getLocalizacao(), imovel.getCriadoEm(), imovel.getAtualizadoEm());
     }
 }

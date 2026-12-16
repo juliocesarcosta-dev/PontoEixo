@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * Tema do PontoEixo.
+ * Base da paleta: Vercelli (#32608A) e Potenza (#235C75).
+ * As outras tonalidades foram derivadas delas para fundos, bordas e estados.
+ */
+@theme {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  /* Vercelli: cor de ação (botões, links, foco) */
+  --color-vercelli-50: #eef3f8;
+  --color-vercelli-100: #d9e4ef;
+  --color-vercelli-200: #b4c9de;
+  --color-vercelli-300: #86a7c6;
+  --color-vercelli-400: #5a84ac;
+  --color-vercelli-500: #3f6f99;
+  --color-vercelli-600: #32608a;
+  --color-vercelli-700: #294f72;
+  --color-vercelli-800: #213f5b;
+  --color-vercelli-900: #1a3247;
+
+  /* Potenza: estrutura (barra lateral) e o status "alugado" */
+  --color-potenza-50: #ebf3f6;
+  --color-potenza-100: #d3e5ec;
+  --color-potenza-200: #a9cbd8;
+  --color-potenza-500: #2f7190;
+  --color-potenza-600: #235c75;
+  --color-potenza-700: #1c4b60;
+  --color-potenza-800: #163c4d;
+  --color-potenza-900: #11303d;
+
+  /* Neutros levemente frios, para combinar com os azuis */
+  --color-tinta: #1b2530;
+  --color-tinta-suave: #4a5866;
+  --color-tinta-fraca: #74828f;
+  --color-linha: #dfe5ea;
+  --color-linha-forte: #c6d0d8;
+  --color-fundo: #f4f6f8;
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    @apply bg-fundo text-tinta font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-vercelli-500;
+  }
+
+  ::selection {
+    @apply bg-vercelli-100;
+  }
+}
+
+/* Números alinhados em tabelas e resumos */
+.numeros {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Mapa (Leaflet) ---- */
+.leaflet-container {
+  font-family: inherit;
+  background: var(--color-fundo);
+  /* Os z-index internos do Leaflet (até 1000) ficam presos no mapa:
+     ele não passa por cima do menu do celular nem dos diálogos. */
+  isolation: isolate;
+}
+
+/* Mapa em tons suaves, puxados para o azul da paleta */
+.leaflet-tile-pane {
+  filter: grayscale(0.9) sepia(0.12) hue-rotate(170deg) brightness(1.04) contrast(0.92);
+}
+
+.marcador-imovel {
+  background: none;
+  border: none;
+  filter: drop-shadow(0 2px 3px rgb(27 37 48 / 0.35));
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(27 37 48 / 0.18);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
