@@ -83,3 +83,10 @@ PontoEixo/
 ├── infra/      # docker-compose.yml e .env.example
 └── docs/       # Documentação (backend.md)
 ```
+
+## Licença
+
+Software proprietário. Copyright (c) 2026 Júlio César Costa da Silva. Todos os direitos reservados.
+
+O código está visível, mas isso não autoriza copiar, modificar, distribuir ou usar o PontoEixo sem permissão por escrito.
+Veja os termos completos em [LICENSE](LICENSE).
